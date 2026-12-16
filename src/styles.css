@@ -323,3 +323,46 @@ footer{border-color:rgba(75,84,125,.14);color:#858fa6}footer .logo{color:#252941
  .card{border-radius:22px}
 }
 @media(prefers-reduced-motion:reduce){.card,.btn{transition:none!important}}
+
+
+/* ── Reusable theme-demo logo marks + tactile interactive component styling ── */
+.demo .theme-brand{display:inline-flex!important;align-items:center;gap:9px!important;white-space:nowrap}
+.demo .theme-brand-mark{display:inline-grid;place-items:center;flex:0 0 auto;width:30px;height:30px;border-radius:9px;font:800 14px Manrope;letter-spacing:-.06em;box-shadow:0 4px 10px rgba(30,35,50,.12),inset 0 1px 0 rgba(255,255,255,.55)}
+.demo .atelier-mark{background:linear-gradient(145deg,#b8aa91,#8a806b);color:#fff;border-radius:7px}
+.demo .haven-mark{background:linear-gradient(145deg,#8f9b7c,#59654e);color:#fff;border-radius:50%;font-family:Georgia}
+.demo .field-mark{background:linear-gradient(145deg,#c59b7f,#9e7257);color:#fff;border-radius:5px;font:italic 700 17px Georgia}
+.demo .people-mark{background:linear-gradient(145deg,#a9c5a9,#6f9274);color:#fff;border-radius:8px}
+.demo button{
+ cursor:pointer;position:relative;overflow:hidden;
+ transition:transform .2s ease,box-shadow .22s ease,background-color .22s ease,border-color .22s ease,color .22s ease;
+}
+.demo button:hover{transform:translateY(-2px);box-shadow:0 7px 17px rgba(38,45,55,.10)}
+.demo button:active{transform:translateY(0) scale(.985);box-shadow:inset 0 2px 4px rgba(30,35,45,.12)}
+.demo button:focus-visible,.demo a:focus-visible,.demo input:focus-visible,.demo select:focus-visible{outline:2px solid #8572dc;outline-offset:3px}
+.atelier-demo header>button,.hv-bookform button{
+ border:1px solid rgba(45,48,38,.14);border-radius:12px;
+ background:linear-gradient(135deg,#44483b,#292d24);color:#fff;
+ padding:12px 17px;box-shadow:0 6px 15px rgba(38,42,30,.18),inset 0 1px 0 rgba(255,255,255,.15);
+ font:10px "DM Mono";letter-spacing:.04em
+}
+.at-filters button{border-radius:999px;background:linear-gradient(180deg,#fff,#f0ede6);box-shadow:0 2px 5px rgba(40,40,30,.05)}
+.at-filters button.selected{background:linear-gradient(135deg,#34372c,#20231c);color:#fff;border-color:#34372c;box-shadow:0 5px 12px rgba(35,38,28,.16)}
+.at-products article>div:last-child button,.fd-stories article button{
+ border-radius:9px;padding:11px 12px;border:1px solid rgba(95,90,75,.16);
+ background:linear-gradient(180deg,#fff,#f5f2eb);color:#454438;
+ box-shadow:0 3px 8px rgba(45,40,30,.05);text-align:center
+}
+.haven-demo header>button{border-radius:999px;background:linear-gradient(135deg,#7f8d6c,#536348);color:#fff;border:1px solid rgba(70,80,55,.15);padding:12px 18px;box-shadow:0 6px 16px rgba(75,90,60,.18);font:10px "DM Mono"}
+.hv-bookform button{background:linear-gradient(135deg,#68765b,#3e4a35);border-radius:12px}
+.po-sidebar button{border-radius:10px}
+.po-sidebar button.active{box-shadow:inset 3px 0 0 #709472,0 3px 8px rgba(55,80,55,.06)}
+.po-main>header button,.po-welcome>button{border-radius:10px;box-shadow:0 4px 10px rgba(50,75,55,.07)}
+.po-welcome>button{background:linear-gradient(135deg,#54765a,#385744);border:1px solid rgba(40,70,45,.14);box-shadow:0 6px 14px rgba(56,87,68,.18),inset 0 1px 0 rgba(255,255,255,.16)}
+.demo-search{border-radius:10px 10px 0 0;background:rgba(255,255,255,.62);padding:13px 15px;box-shadow:inset 0 1px 2px rgba(35,35,30,.035)}
+.demo-search:focus{border-bottom-color:#8b7bda;box-shadow:0 3px 0 rgba(139,123,218,.12)}
+/* The miniature screens have their own subtle parallax-like lift on hover. */
+.previewbox{perspective:900px}
+.previewbox>.preview{transition:transform .45s cubic-bezier(.2,.7,.2,1),filter .35s ease;transform-origin:center}
+.card:hover .previewbox>.preview{transform:scale(1.018) rotateX(.6deg);filter:saturate(1.04)}
+.card:focus-visible{outline:3px solid #8976df;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.demo button,.previewbox>.preview{transition:none!important}.card:hover .previewbox>.preview{transform:none}}
