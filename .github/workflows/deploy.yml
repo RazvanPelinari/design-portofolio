@@ -1,4 +1,4 @@
-name: Build and deploy React portfolio to GitHub Pages
+name: Expand source, build and deploy portfolio
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -24,13 +24,21 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Restore full application source
+      - name: Expand application source into the repository
         run: |
-          cat .source/part-* | base64 --decode | tar -xJf -
-          cp -a design-portfolio/. .
+          tar -xJf .source/portfolio-source.tar.xz
+          rm -rf .source
+          rm -f deployment-status.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: expand portfolio source [skip ci]"
+            git push
+          fi
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-      - name: Build React application
+      - name: Type-check and build
         run: npm run build
       - name: Configure Pages
         uses: actions/configure-pages@v5
