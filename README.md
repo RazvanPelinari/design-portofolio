@@ -1,6 +1,6 @@
 # Razvan Pelinari — Selected Themes
 
-A React + Vite portfolio presenting a selection of interface themes and development projects.
+A React + Vite portfolio presenting original, independently implemented interface themes.
 
 ## Themes
 - **Atelier** — commerce / retail interface
@@ -8,7 +8,7 @@ A React + Vite portfolio presenting a selection of interface themes and developm
 - **Fieldnotes** — editorial publishing platform
 - **PeopleOS** — HR and employee operations dashboard
 
-Theme names are the primary presentation. Original project references and public source links appear inside each case study where appropriate.
+The original applications are used only as visual references. Their source code is not imported into this portfolio.
 
 ## Stack
 React 19, Vite, JavaScript and CSS. The public portfolio is self-contained and does not require a database or Supabase connection.
@@ -24,8 +24,14 @@ npm run dev
 npm run build
 ```
 
-## Deployment
-GitHub Actions builds the Vite application and deploys `dist/` to GitHub Pages. The Vite base path is configured for `/design-portofolio/`.
+## Deploy to Netlify
+1. Import this GitHub repository into Netlify.
+2. Use the build command `npm run build` and publish directory `dist`. These settings are also defined in `netlify.toml`.
+3. In the Netlify site dashboard, open **Forms** and enable form detection.
+4. Trigger a new deploy after enabling form detection.
+5. Under **Forms → Submission notifications**, add an email notification to `pelinarirazvan@icloud.com`.
 
-## Contact form
-The contact form forwards submissions to the portfolio owner's email through FormSubmit. The recipient must confirm the initial activation email before messages can be delivered. No email password or private API key is stored in this repository.
+The contact form uses Netlify Forms. It is registered through the static `public/__forms.html` skeleton because the visible form is rendered by React. No FormSubmit endpoint, email password, or private API key is used.
+
+## Hosting
+The Vite build uses a root-relative base path for Netlify hosting.
