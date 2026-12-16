@@ -1,0 +1,1 @@
+Deployment workflow updated to enable GitHub Pages automatically.
